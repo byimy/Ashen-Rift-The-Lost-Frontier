@@ -564,7 +564,7 @@ void UARGameWidget::Refresh()
     BossPanel->SetVisibility(ESlateVisibility::Collapsed);
     if (View == EARUIScreen::Game && P->CanPlay())
         for (TActorIterator<AARBoss> It(GetWorld()); It; ++It)
-            if (FVector::Dist(P->GetActorLocation(), It->GetActorLocation()) < 1800)
+            if (!It->Health->bDead && FVector::Dist(P->GetActorLocation(), It->GetActorLocation()) < 1800)
             { BossPanel->SetVisibility(ESlateVisibility::SelfHitTestInvisible); BossBar->SetPercent(It->Health->CurrentHealth / It->Health->MaxHealth); break; }
 }
 
@@ -970,6 +970,8 @@ FString UARGameWidget::TranslateNotice(const FString& Message)
         {TEXT("Whirlwind!"), TEXT("旋风斩！")},
         {TEXT("Arcane impact"), TEXT("奥术命中！")},
         {TEXT("WARDEN SLAM - leave the red circle!"), TEXT("守望者即将重击，请离开红色预警圈！")},
+        {TEXT("WARDEN SWEEP - back out of reach!"), TEXT("守望者即将横扫，请拉开距离！")},
+        {TEXT("WARDEN ELBOW - back out of reach!"), TEXT("守望者即将肘击，请拉开距离！")},
         {TEXT("Purchase complete"), TEXT("购买成功。")},
         {TEXT("Cannot buy: check gold, stock or inventory space"), TEXT("无法购买：请检查金币、商店库存和背包空间。")},
         {TEXT("Equipment updated"), TEXT("装备已更新。")},
